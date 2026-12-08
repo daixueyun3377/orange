@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS interview_media (
+  id VARCHAR(36) PRIMARY KEY,
+  interview_id VARCHAR(36) NOT NULL,
+  kind VARCHAR(16) NOT NULL,
+  capture_key VARCHAR(100) NOT NULL,
+  task_key VARCHAR(64),
+  mode VARCHAR(10),
+  object_key VARCHAR(200) NOT NULL,
+  mime VARCHAR(40),
+  source_url TEXT,
+  duration_ms INTEGER,
+  status VARCHAR(25) NOT NULL,
+  analysis TEXT,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  next_at BIGINT NOT NULL,
+  created_at BIGINT NOT NULL,
+  expires_at BIGINT NOT NULL,
+  UNIQUE (interview_id, kind, capture_key),
+  FOREIGN KEY (interview_id) REFERENCES interviews(id)
+);
